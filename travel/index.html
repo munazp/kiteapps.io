@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kite Travel: a private trip planner. Plans, bookings and costs on your own devices.</title>
+<meta name="description" content="Kite Travel keeps every trip in one place: day plans, bookings, maps, address cards, boarding passes, costs and packing. Everything stays on your own devices. Coming soon to Android, iPhone, Mac and Windows.">
+<meta property="og:title" content="Kite Travel: a private trip planner">
+<meta property="og:description" content="Plans, bookings and costs in one app, kept on your own devices. Coming soon.">
+<meta property="og:image" content="https://kiteapps.io/icons/kite-travel.png">
+<link rel="icon" href="/icons/kite-travel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/kite-travel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/apps-bar.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;color:#11151C;background:#F4F6F9;font-size:16px;line-height:1.5}
+a{color:#11151C}
+h1,h2,h3,p,ul{margin:0}
+img{display:block;max-width:100%}
+.nav{background:#fff;border-bottom:1px solid #DFE4EC}
+.nav-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.nav a{color:#11151C;text-decoration:none;font-weight:700;font-size:15px;line-height:1.2;padding:9px 16px;border-radius:999px;border:1px solid #DFE4EC;background:#F4F6F9}
+.nav a:hover{background:#11151C;border-color:#11151C;color:#fff}
+@media(max-width:480px){.nav-in{gap:5px;padding:10px 8px}.nav a{font-size:13px;padding:7px 10px}}
+.band{background:#fff;border-top:1px solid #DFE4EC;border-bottom:1px solid #DFE4EC}
+.sec{max-width:1120px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;gap:40px;scroll-margin-top:60px}
+.sec.narrow{max-width:820px}
+.head{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+h2{font-size:clamp(28px,4vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.lead{font-size:17px;line-height:1.6;color:#4A5568;max-width:38rem}
+.btn{display:inline-block;background:#11151C;color:#fff;text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;padding:15px 26px;border-radius:12px;border:1px solid #11151C}
+.btn:hover{background:#2A3140;border-color:#2A3140;color:#fff}
+.btn.alt{background:#fff;color:#11151C;border-color:#DFE4EC}
+.btn.alt:hover{background:#F4F6F9;color:#11151C}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.center{justify-content:center}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.brand{height:64px;width:auto}
+.badge{background:#FCEFC2;color:#6B4E00;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(38px,6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.sub{font-size:19px;line-height:1.55;color:#4A5568;max-width:30rem}
+
+/* phones: real app screenshots in a simple frame */
+.phone{--w:260px;width:var(--w);flex-shrink:0;background:#11151C;border-radius:calc(var(--w)*.14);padding:calc(var(--w)*.03);box-shadow:0 30px 70px rgba(17,21,28,.22)}
+.phone.big{--w:300px}
+.scr{border-radius:calc(var(--w)*.115);overflow:hidden;background:#F4F6F9;position:relative}
+.stat{height:calc(var(--w)*.12);display:flex;justify-content:space-between;align-items:center;padding:0 9% 0 11%;font-weight:700;font-size:calc(var(--w)*.04);color:#11151C}
+.stat i{width:28%;height:calc(var(--w)*.075);border-radius:99px;background:#11151C;display:block}
+.stat b{display:flex;gap:5px;align-items:center}
+.stat b span{width:calc(var(--w)*.06);height:calc(var(--w)*.03);border-radius:3px;background:#11151C;display:block}
+.scr img{width:100%;height:auto;aspect-ratio:393/852;object-fit:cover}
+.hero .phone{justify-self:center}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.feat{background:#fff;border:1px solid #DFE4EC;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.feat svg{width:28px;height:28px;fill:none;stroke:#11151C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.feat h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.feat p{color:#4A5568;font-size:15px}
+
+/* screens */
+.shots{display:flex;gap:28px;overflow-x:auto;padding:8px 4px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shot{display:flex;flex-direction:column;align-items:center;gap:14px;scroll-snap-align:center;flex-shrink:0}
+.shot figcaption{font-weight:800;font-size:16px;text-align:center;max-width:240px}
+.shot figcaption span{display:block;font-weight:500;font-size:14px;color:#5F6B7E}
+.shot .phone{--w:240px}
+.hint{font-size:14px;color:#5F6B7E;text-align:center}
+
+/* split sections */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px;align-items:center}
+.split .phone{justify-self:center}
+.split-copy{display:flex;flex-direction:column;gap:18px}
+.split-copy h2{text-align:left}
+.ticks{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.ticks li{padding-left:30px;position:relative;color:#2A3140}
+.ticks li:before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:#11151C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* platforms + signup */
+.plats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;width:100%}
+.plat{background:#fff;border:1px solid #DFE4EC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.plat b{font-size:17px}
+.plat span{font-size:14px;color:#5F6B7E}
+.signup{background:#11151C;color:#fff;border-radius:24px;padding:44px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.signup h2{color:#fff}
+.signup .lead{color:#C9D1DE}
+.signup .btn{background:#fff;color:#11151C;border-color:#fff}
+.signup .btn:hover{background:#E7EBF1}
+.signup .btn.ghost{background:transparent;color:#fff;border-color:#4A5568}
+.signup .btn.ghost:hover{background:#2A3140}
+.signup small{color:#9AA6B8;font-size:13px;max-width:34rem}
+.price{display:flex;flex-direction:column;align-items:center;gap:6px}
+.price b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.price span{color:#5F6B7E}
+
+/* faq + privacy */
+.faq{display:flex;flex-direction:column;gap:12px;width:100%}
+.faq details{background:#fff;border:1px solid #DFE4EC;border-radius:14px;padding:18px 20px}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq details p{margin-top:10px;color:#4A5568}
+.policy{background:#fff;border:1px solid #DFE4EC;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.policy h3{font-size:17px;font-weight:800}
+.policy p,.policy li{color:#4A5568;font-size:15px}
+.policy ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.foot{max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#5F6B7E}
+.foot a{color:#5F6B7E}
+</style>
+</head>
+<body id="top">
+<nav class="apps-bar" aria-label="Kite apps"><div class="apps-in"><a href="/"><img src="/icons/kite.svg" alt="">Kite</a><a aria-current="page" href="/travel/"><img src="/icons/kite-travel.svg" alt="">Kite Travel</a></div></nav>
+<nav class="nav" aria-label="Quick links"><div class="nav-in">
+<a href="#features">Features</a>
+<a href="#screens">Screens</a>
+<a href="#signup">Get updates</a>
+<a href="#faq">Questions</a>
+<a href="#privacy">Privacy</a>
+</div></nav>
+
+<header class="hero">
+<div class="hero-copy">
+<img class="brand" src="/icons/kite-travel-logo.svg" alt="Kite Travel">
+<span class="badge">Coming soon · 14-day free trial, then $4.99 once</span>
+<h1>Every trip in one place. Private, simple, ready offline.</h1>
+<p class="sub">Plans, bookings, maps, boarding passes and who-owes-whom, all kept on your own phone and computer. No account, no cloud, no subscription.</p>
+<div class="row"><a class="btn" href="#signup">Get notified</a><a class="btn alt" href="#signup">Become a beta tester</a></div>
+</div>
+<div class="phone big"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/trips.webp" alt="Kite Travel Trips screen showing day 3 of 8 of a Lisbon and Porto trip, with the next stop, Belém Tower" width="393" height="852"></div></div>
+</header>
+
+<div class="band"><section class="sec narrow"><div class="head">
+<h2>Your trip, without five apps and a pile of emails.</h2>
+<p class="lead">Booking emails, PDFs, screenshots of tickets, a shared spreadsheet for costs, a notes app for the plan. Kite Travel pulls it into one calm place, reads it on your device, and works with no signal when you land.</p>
+</div></section></div>
+
+<section class="sec" id="features">
+<div class="head"><h2>Everything a trip needs</h2><p class="lead">Built for holidays and business trips alike.</p></div>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><h3>Import anything</h3><p>Booking emails, photos and screenshots, PDFs, Word documents, or a plan from your AI. Kite Travel reads them on your device and turns them into plans.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>Day-by-day plan</h3><p>Flights, stays, trains, meetings, food and sights in order, with confirmation codes, the weather, and local and home time side by side.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><h3>Map and directions</h3><p>Every stop on a map, day by day. Get directions in Google or Apple Maps, or Amap and Baidu in China.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10"/></svg><h3>Address cards</h3><p>Show a taxi driver or front desk the name and address in the local language, in big text, with one tap.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 5v12"/></svg><h3>Boarding passes and tickets</h3><p>Keep passes with the plan they belong to. They come up three hours before you leave, full screen and offline.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Money and receipts</h3><p>Snap receipts, split costs between travelers, and see who owes whom in any currency. Make a work expense report as a PDF or spreadsheet.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><h3>Packing list</h3><p>Lists by category that you tick off as you go, with templates to start from.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3>Days and visas</h3><p>Counts your days in each country and warns you before a visa limit or a passport that's about to expire.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 4 6"/></svg><h3>Contacts and meetings</h3><p>For business trips: who you're meeting, their details and your notes, linked to every trip you met them on.</p></div>
+</div>
+</section>
+
+<div class="band"><section class="sec" id="screens">
+<div class="head"><h2>Take a look</h2><p class="lead">Real screens from Kite Travel, with a sample trip to Lisbon and Porto.</p></div>
+<div class="shots">
+<figure class="shot"><div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/plan2.webp" alt="Plan screen with each day's stays, sights and dinner reservations" width="393" height="852"></div></div><figcaption>Plan<span>Every day in order, with booking codes</span></figcaption></figure>
+<figure class="shot"><div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/import.webp" alt="Import sheet for photos, PDFs, Word documents and emails" width="393" height="852"></div></div><figcaption>Import<span>Emails, PDFs, photos, Word files</span></figcaption></figure>
+<figure class="shot"><div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/card.webp" alt="Full-screen address card asking a driver to go to Casa do Largo, Lisbon" width="393" height="852"></div></div><figcaption>Address card<span>For taxis and front desks</span></figcaption></figure>
+<figure class="shot"><div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/money.webp" alt="Money screen with trip total, cost per person and who owes whom" width="393" height="852"></div></div><figcaption>Money<span>Split costs and settle up</span></figcaption></figure>
+<figure class="shot"><div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/pack.webp" alt="Packing list grouped into documents, clothes and tech" width="393" height="852"></div></div><figcaption>Packing<span>Tick it off as you go</span></figcaption></figure>
+</div>
+<p class="hint">Swipe or scroll sideways to see more.</p>
+</section></div>
+
+<section class="sec">
+<div class="split">
+<div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/sharesheet.webp" alt="Share trip sheet with choices to remove booking numbers, notes, contact details and money before sharing" width="393" height="852"></div></div>
+<div class="split-copy">
+<h2>Plan together, without a cloud.</h2>
+<p class="lead">Share a trip with the people you're traveling with. It goes straight from your device to theirs, and you choose what to leave out.</p>
+<ul class="ticks">
+<li>Shared trips stay in step between phones on the same Wi-Fi, encrypted.</li>
+<li>Plans, costs, packing and people update for everyone.</li>
+<li>Remove booking numbers, notes, contact details or money before you send.</li>
+<li>Passports, boarding passes and receipt photos are never shared.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<div class="band"><section class="sec">
+<div class="split">
+<div class="split-copy">
+<h2>Works with Kite.</h2>
+<p class="lead">If you use <a href="/">Kite</a> for your notes, calendar and to-dos, your trips show up there too, without copying anything.</p>
+<ul class="ticks">
+<li>Each trip and booking appears on your Kite calendar.</li>
+<li>Make a trip note for places to eat and ideas, linked to the trip.</li>
+<li>Get a trip to-do list in Kite next to your packing list.</li>
+<li>Kite Travel works on its own too. You don't need Kite to use it.</li>
+</ul>
+</div>
+<div class="phone"><div class="scr"><div class="stat">9:41<i></i><b><span></span></b></div><img src="img/plan.webp" alt="Trip plan with an In Kite card linking the trip to the Kite calendar, a trip note and a to-do list" width="393" height="852"></div></div>
+</div>
+</section></div>
+
+<section class="sec" id="signup">
+<div class="head"><h2>Coming soon</h2><p class="lead">Kite Travel is being finished now. It will come to the same places as Kite, and syncs between your phone and computer over your own Wi-Fi.</p></div>
+<div class="plats">
+<div class="plat"><b>Android</b><span>Google Play</span></div>
+<div class="plat"><b>iPhone</b><span>App Store</span></div>
+<div class="plat"><b>Mac</b><span>Mac App Store</span></div>
+<div class="plat"><b>Windows</b><span>Microsoft Store</span></div>
+</div>
+<div class="price"><b>$4.99 once</b><span>After a 14-day free trial. No subscription, every update included.</span></div>
+<div class="signup">
+<h2>Be the first to try it</h2>
+<p class="lead">Leave your email to hear when Kite Travel is out and how it's coming along, or sign up to beta test it before launch.</p>
+<div class="row center"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc1YkE3Km2YBLbHp30YuZcBVkLEUoG6HI3OcZV2XzhTORQM3Q/viewform?usp=pp_url&amp;entry.2114127741=Tell+me+when+Kite+Travel+is+released" target="_blank" rel="noopener">Get release updates</a><a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSc1YkE3Km2YBLbHp30YuZcBVkLEUoG6HI3OcZV2XzhTORQM3Q/viewform?usp=pp_url&amp;entry.2114127741=I%27d+like+to+beta+test+it+before+launch" target="_blank" rel="noopener">Sign up to beta test</a></div>
+<small>Opens a short Google Form. Your email is used only for Kite Travel news and beta invites, and you can ask to be removed any time.</small>
+</div>
+</section>
+
+<div class="band"><section class="sec narrow" id="faq">
+<div class="head"><h2>Questions</h2></div>
+<div class="faq">
+<details><summary>When will Kite Travel be out?</summary><p>It's being finished now. Sign up above and you'll get an email when it's ready, or an invite to test it first.</p></details>
+<details><summary>Do I need an account?</summary><p>No. There's no login and no email needed to use it. Download it and start planning.</p></details>
+<details><summary>Does it work offline?</summary><p>Yes. Your plans, address cards, boarding passes and costs are all on your device, so they work with no signal. Weather and street maps need a connection.</p></details>
+<details><summary>Where is my data stored?</summary><p>Only on your own phone and computers. Kite Travel has no servers, so there's nothing for anyone else to see.</p></details>
+<details><summary>What does $4.99 get me?</summary><p>Kite Travel for good after the 14-day free trial, with every future update included. It's its own app with its own one-time purchase, separate from Kite.</p></details>
+<details><summary>Do I need Kite to use it?</summary><p>No. Kite Travel works on its own. If you also use Kite, your trips show up on Kite's calendar and can have trip notes and to-dos.</p></details>
+</div>
+</section></div>
+
+<section class="sec narrow" id="privacy">
+<div class="head"><h2>Privacy</h2><p class="lead">The full privacy policy will be posted here when Kite Travel is released. In short:</p></div>
+<div class="policy">
+<div><h3>Your trips stay on your devices</h3><p>Plans, bookings, documents, receipts and contacts are saved only in the app on your device. None of it is sent to the developer or to any server run by the developer.</p></div>
+<div><h3>Reading your files happens on your device</h3><p>When you import an email, photo, PDF or Word file, Kite Travel reads it on your device. Nothing is uploaded.</p></div>
+<div><h3>Syncing and sharing</h3><p>Syncing with your own computer, and sharing a trip with someone, goes directly between devices over your local Wi-Fi, encrypted. It doesn't pass through any cloud service.</p></div>
+<div><h3>What uses the internet</h3><ul><li>Weather: only a place's map coordinates are sent to Open-Meteo to get a forecast. You can turn weather off in Settings.</li><li>Street maps: map tiles are downloaded for the area you're viewing.</li><li>Purchases: handled by the app stores. The developer never sees your payment details.</li></ul></div>
+<div><h3>This sign-up</h3><p>If you sign up above, your email and answers are kept in a Google Form and Sheet only the developer can see, and are used only for Kite Travel news and beta invites. Questions? Email <a href="mailto:praslamunaz@gmail.com">praslamunaz@gmail.com</a>.</p></div>
+</div>
+</section>
+
+<footer class="foot"><span>Kite Travel, made by Munaz</span><span><a href="/">Kite</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span></footer>
+</body>
+</html>
