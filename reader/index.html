@@ -131,6 +131,7 @@ h1{font-size:clamp(38px,6vw,56px);line-height:1.04;font-weight:800;letter-spacin
 <nav class="nav" aria-label="Quick links"><div class="nav-in">
 <a href="#features">Features</a>
 <a href="#screens">Screens</a>
+<a href="#foldable">Foldable</a>
 <a href="#pro">Free and Pro</a>
 <a href="#signup">Get updates</a>
 <a href="#faq">Questions</a>
@@ -181,6 +182,41 @@ h1{font-size:clamp(38px,6vw,56px);line-height:1.04;font-weight:800;letter-spacin
 </div>
 <p class="hint">Swipe or scroll sideways to see more.</p>
 </section></div>
+
+<section class="sec" id="foldable">
+<div class="head"><h2>Made for your foldable</h2><p class="lead">Closed, pick a book from the cover screen. Open it up and the page becomes a two-page spread, like a real book in your hands.</p></div>
+<style>
+/* the foldable: the same mockup as kiteapps.io (Kite), with Kite Reader's screens */
+.kf{width:100%;max-width:520px;container-type:inline-size;--kf-t:10s;--kf-in:url("img/fold-inner.webp");--kf-cv:url("img/fold-cover.webp")}
+.kf-scene{perspective:320cqw;padding:7.5cqw 0 5cqw}
+.kf-dev{position:relative;aspect-ratio:1614/1239;transform-style:preserve-3d;animation:kf-shift var(--kf-t) infinite both}
+.kf-shadow{position:absolute;inset:0;border-radius:1.4cqw;background:rgba(28,36,51,.14);box-shadow:0 4.6cqw 9.2cqw rgba(28,36,51,.22);transform-origin:100% 50%;transform:translateZ(-1px);animation:kf-shadow var(--kf-t) linear infinite both}
+.kf-half{position:absolute;top:0;bottom:0;box-sizing:border-box;background-color:#08090B;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.kf-r{right:0;width:50%;padding:2.53cqw 2.2cqw 2.53cqw 0;border-radius:.4cqw 1.4cqw 1.4cqw .4cqw}
+.kf-flap{position:absolute;left:0;top:0;bottom:0;width:50%;transform-style:preserve-3d;transform-origin:100% 50%;animation:kf-flap var(--kf-t) infinite both}
+.kf-l{left:0;width:100%;padding:2.53cqw 0 2.53cqw 2.2cqw;border-radius:1.4cqw .4cqw .4cqw 1.4cqw}
+.kf-back{left:0;width:100%;padding:1.42cqw 1.6cqw;border-radius:.4cqw 1.4cqw 1.4cqw .4cqw;transform:rotateY(180deg) translateZ(1.3cqw)}
+.kf-edge{position:absolute;left:0;top:1.4cqw;bottom:1.4cqw;width:1.3cqw;background:#08090B;transform-origin:0 50%;transform:rotateY(90deg)}
+.kf-scr{position:relative;width:100%;height:100%;overflow:hidden;background:#F4F6F9 var(--kf-in) no-repeat 0 0/200% 100%}
+.kf-l .kf-scr{border-radius:.9cqw 0 0 .9cqw}
+.kf-r .kf-scr{background-position:100% 0;border-radius:0 .9cqw .9cqw 0}
+.kf-back .kf-scr{background:#111722 var(--kf-cv) no-repeat 0 0/100% 100%;border-radius:.9cqw}
+.kf-r .kf-scr::before,.kf-back .kf-scr::before{content:"";position:absolute;z-index:2;border-radius:50%;background:#070A10;box-shadow:0 0 0 1px rgba(255,255,255,.1);aspect-ratio:1}
+.kf-r .kf-scr::before{left:48%;top:1.5%;width:3%}
+.kf-back .kf-scr::before{left:50%;top:1.3%;width:4.4%;transform:translateX(-50%)}
+.kf-l::after,.kf-r::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;animation:kf-shade var(--kf-t) infinite both}
+.kf-l::after{background:linear-gradient(90deg,rgba(11,15,23,.15),rgba(11,15,23,.5))}
+.kf-r::after{background:linear-gradient(90deg,rgba(11,15,23,.5),rgba(11,15,23,.15))}
+@keyframes kf-flap{0%,10%{transform:rotateY(180deg);animation-timing-function:cubic-bezier(.5,0,.2,1)}28%,86%{transform:rotateY(0deg);animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:rotateY(180deg)}}
+@keyframes kf-shift{0%,10%{transform:translateX(-25%);animation-timing-function:cubic-bezier(.5,0,.2,1)}28%,86%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{transform:translateX(-25%)}}
+@keyframes kf-shadow{0%{transform:translateZ(-1px) scaleX(0.5)}16%{transform:translateZ(-1px) scaleX(0.5)}17.50%{transform:translateZ(-1px) scaleX(0.6223)}19%{transform:translateZ(-1px) scaleX(0.8498)}20.50%{transform:translateZ(-1px) scaleX(0.9459)}22%{transform:translateZ(-1px) scaleX(0.9828)}23.50%{transform:translateZ(-1px) scaleX(0.9956)}25%{transform:translateZ(-1px) scaleX(0.9993)}26.50%{transform:translateZ(-1px) scaleX(1)}86%{transform:translateZ(-1px) scaleX(1)}87.17%{transform:translateZ(-1px) scaleX(0.9999)}88.33%{transform:translateZ(-1px) scaleX(0.9973)}89.50%{transform:translateZ(-1px) scaleX(0.9812)}90.67%{transform:translateZ(-1px) scaleX(0.9134)}91.83%{transform:translateZ(-1px) scaleX(0.6976)}93%{transform:translateZ(-1px) scaleX(0.5)}100%{transform:translateZ(-1px) scaleX(0.5)}}
+@keyframes kf-shade{0%,10%{opacity:1;animation-timing-function:cubic-bezier(.5,0,.2,1)}28%,86%{opacity:0;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kf-dev,.kf-shadow,.kf-flap,.kf-l::after,.kf-r::after{animation:none}}
+.foldfig{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.foldfig .cap{font-weight:800}
+</style>
+<div class="foldfig"><div class="kf" role="img" aria-label="Kite Reader on a foldable phone. Closed, the cover screen shows the library with book covers in dark mode. It unfolds to the inner screen: Pride and Prejudice open as a two-page spread on a sepia page."><div class="kf-scene"><div class="kf-dev"><div class="kf-shadow"></div><div class="kf-half kf-r"><div class="kf-scr"></div></div><div class="kf-flap"><div class="kf-half kf-l"><div class="kf-scr"></div></div><div class="kf-half kf-back"><div class="kf-scr"></div></div><div class="kf-edge"></div></div></div></div></div><span class="cap">Foldable</span></div>
+</section>
 
 <section class="sec">
 <div class="split">
